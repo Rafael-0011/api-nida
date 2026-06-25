@@ -1,6 +1,6 @@
 package com.blametech.api_nida.model;
 
-import com.blametech.api_nida.util.shared.Audit;
+import com.blametech.api_nida.shared.Audit;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -10,7 +10,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "tb_user")
 @Builder
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserEntity extends Audit {

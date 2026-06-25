@@ -1,4 +1,4 @@
-package com.blametech.api_nida.util.mapper;
+package com.blametech.api_nida.shared.mapper;
 
 import com.blametech.api_nida.model.VacancyEntity;
 import com.blametech.api_nida.model.dto.req.VacancyCreateDtoReq;

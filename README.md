@@ -38,3 +38,82 @@ O projeto está sendo construído em módulos, seguindo boas práticas de arquit
 - [ ] **Upload de Arquivos (Em progresso):** Implementação do fluxo para armazenamento e validação de documentos admissionais e atestados.
 - [ ] **Interface Web (Angular):** Desenvolvimento do dashboard do RH e a tela de perfil do funcionário.
 - [ ] **Módulo de Notificação:** Integração com serviço de envio de e-mails para agendamentos e feedbacks.
+
+## 📂 Estratégia de Armazenamento de Documentos
+
+O módulo de documentos do Nida foi projetado utilizando **PostgreSQL para armazenamento dos metadados** e **MinIO como serviço de armazenamento de objetos**, separando as informações de negócio dos arquivos físicos enviados pelos colaboradores.
+
+### Decisão Arquitetural
+
+Durante o desenvolvimento foram avaliadas três abordagens para armazenamento de documentos:
+
+| Solução                   | Vantagens                                                                            | Desvantagens                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| PostgreSQL (`BYTEA`)      | Implementação simples e backup centralizado                                          | Crescimento acelerado do banco de dados e maior complexidade de manutenção em grandes volumes |
+| Sistema de Arquivos Local | Fácil implementação inicial                                                          | Dependência do servidor, menor portabilidade e escalabilidade limitada                        |
+| MinIO (Compatível com S3) | Escalabilidade, separação de responsabilidades e compatibilidade com cloud providers | Necessidade de um serviço adicional na infraestrutura                                         |
+
+### Trade-off da Escolha
+
+Embora armazenar arquivos diretamente no PostgreSQL utilizando `BYTEA` seja uma alternativa válida para aplicações com baixo volume documental, o Nida foi concebido como uma plataforma de gestão de RH com crescimento contínuo do acervo de documentos.
+
+Cada colaborador pode possuir diversos documentos admissionais, tais como:
+
+* RG
+* CPF
+* Comprovante de residência
+* Contrato de trabalho
+* Certificados
+* Exames admissionais
+* Atestados médicos
+* Outros documentos exigidos pela empresa
+
+Além disso, novos documentos podem ser adicionados ao longo do vínculo empregatício.
+
+Considerando um cenário de:
+
+```text
+1000 colaboradores
+20 documentos por colaborador
+
+= 20.000 documentos
+```
+
+e a possibilidade de expansão para múltiplas empresas utilizando a plataforma, optou-se por uma solução preparada para crescimento sem impactar a camada de persistência principal.
+
+### Benefícios da Solução
+
+* Banco de dados focado exclusivamente em regras de negócio e metadados.
+* Redução do tamanho e do custo de manutenção dos backups do PostgreSQL.
+* Melhor gerenciamento de grandes volumes de arquivos.
+* Escalabilidade horizontal do armazenamento.
+* Facilidade de migração futura para provedores compatíveis com S3.
+* Menor impacto no banco de dados conforme a plataforma evolui.
+
+### Arquitetura
+
+```text
+Angular
+    │
+Spring Boot
+    │
+    ├── PostgreSQL
+    │     └── Metadados dos documentos
+    │
+    └── MinIO
+          └── Arquivos físicos
+```
+
+O PostgreSQL armazena apenas informações de controle:
+
+```text
+id
+nome_original
+content_type
+tamanho
+object_key
+usuario_id
+data_upload
+```
+
+Enquanto os arquivos são armazenados no MinIO através de uma camada de abstração (`StorageService`), permitindo a substituição futura por Amazon S3 ou outro provedor compatível sem necessidade de alterações significativas na regra de negócio da aplicação.

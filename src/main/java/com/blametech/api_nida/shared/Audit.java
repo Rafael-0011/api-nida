@@ -1,4 +1,4 @@
-package com.blametech.api_nida.util.shared;
+package com.blametech.api_nida.shared;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
