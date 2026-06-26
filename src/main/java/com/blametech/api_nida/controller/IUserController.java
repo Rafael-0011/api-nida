@@ -8,8 +8,8 @@ import org.springframework.http.ResponseEntity;
 import java.util.UUID;
 
 public interface IUserController {
-    ResponseEntity<String> createUser(UserCreateDtoReq userCreateDtoReq);
-    ResponseEntity<String> updateUser(UUID id, UserUpdateDtoReq userUpdateDtoReq);
-    ResponseEntity<String> deleteUser(UUID id);
+    void createUser(UserCreateDtoReq userCreateDtoReq);
+    void updateUser(UUID id, UserUpdateDtoReq userUpdateDtoReq);
+    void deleteUser(UUID id);
     ResponseEntity<UserFindDtoRes> findUser(UUID id);
 }

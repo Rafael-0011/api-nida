@@ -8,9 +8,9 @@ import org.springframework.http.ResponseEntity;
 import java.util.UUID;
 
 public interface IVacancyController {
-    ResponseEntity<String> createVacancy(VacancyCreateDtoReq vacancyCreateDtoReq);
-    ResponseEntity<String> UpdateVacancy(UUID id, VacancyUpdateDtoReq vacancyUpdateDtoReq);
+    void createVacancy(VacancyCreateDtoReq vacancyCreateDtoReq);
+    void UpdateVacancy(UUID id, VacancyUpdateDtoReq vacancyUpdateDtoReq);
     ResponseEntity<VacancyFindDtoRes> getVacancy(UUID id);
-    ResponseEntity<String> deleteVacancy(UUID id);
+    void deleteVacancy(UUID id);
 
 }
