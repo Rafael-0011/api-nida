@@ -10,8 +10,8 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
-  minio:
-    url: http://localhost:9000
-    access-key: admin
-    secret-key: admin123
-    bucket-name: nida-bucket
+minio:
+  url: http://localhost:9000
+  access-key: admin
+  secret-key: admin123
+  bucket-name: nida-bucket

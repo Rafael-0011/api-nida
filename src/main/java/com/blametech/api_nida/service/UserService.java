@@ -1,5 +1,6 @@
 package com.blametech.api_nida.service;
 
+import com.blametech.api_nida.model.PermissionEntity;
 import com.blametech.api_nida.model.dto.req.UserCreateDtoReq;
 import com.blametech.api_nida.model.dto.req.UserUpdateDtoReq;
 import com.blametech.api_nida.model.dto.res.UserFindDtoRes;

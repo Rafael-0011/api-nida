@@ -13,19 +13,22 @@ public class VacancyMapper {
         return VacancyEntity.builder()
                 .name(dto.name())
                 .description(dto.description())
+                .status(dto.status())
                 .build();
     }
 
     public static void toVacancyEntity(VacancyEntity entity, VacancyUpdateDtoReq dto) {
         entity.setName(dto.name());
         entity.setDescription(dto.description());
+        entity.setStatus(dto.status());
     }
 
     public static VacancyFindDtoRes toVacancyFind(VacancyEntity entity) {
         return new VacancyFindDtoRes(
                 entity.getId(),
                 entity.getName(),
-                entity.getDescription()
+                entity.getDescription(),
+                entity.getStatus()
         );
     }
 

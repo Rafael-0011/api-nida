@@ -1,7 +1,6 @@
 package com.blametech.api_nida.storage;
 
 import com.blametech.api_nida.model.dto.req.FileUploadDtoReq;
-import com.blametech.api_nida.repository.FileRepository;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
 import io.minio.RemoveObjectArgs;

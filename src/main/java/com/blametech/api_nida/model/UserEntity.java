@@ -4,9 +4,10 @@ import com.blametech.api_nida.shared.Audit;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
-@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "tb_user")
 @Builder
@@ -30,9 +31,18 @@ public class UserEntity extends Audit {
     @Column(name = "str_user_email", unique = true, length = 255)
     private String email;
 
-    @Column(name = "ui_stage_id")
-    private UUID stage;
+    @Column(name = "sm_stage_id")
+    private Short stage;
 
-    @Column(name = "ui_status_id")
-    private UUID status;
+    @Column(name = "sm_status_id")
+    private Short status;
+
+    @ManyToMany
+    @JoinTable(
+            name = "tb_user_role",
+            joinColumns = @JoinColumn(name = "ui_user_id"),
+            inverseJoinColumns = @JoinColumn(name = "sm_role_id")
+    )
+    private Set<RoleEntity> roles;
+
 }

@@ -6,6 +6,7 @@ public record VacancyCreateDtoReq(
         @NotBlank(message = "O name é obrigatório")
         String name,
         @NotBlank(message = "O description é obrigatório")
-        String description
+        String description,
+        Short status
 ) {
 }

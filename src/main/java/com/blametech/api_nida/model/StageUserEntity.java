@@ -1,19 +1,23 @@
 package com.blametech.api_nida.model;
 
-import jakarta.persistence.*;
-
-import java.util.UUID;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
-@Table(name = "tb_stage_user")
+@Table(name = "tb_stage")
+@Getter
+@Setter
 public class StageUserEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "ui_stage_id")
-    private UUID id;
+    @Column(name = "sm_stage_id")
+    private Short id;
 
-    @Column(name = "str_stage_name", length = 255)
+    @Column(name = "str_stage_name", length = 50)
     private String name;
-    
+
 }

@@ -6,7 +6,6 @@ import lombok.*;
 
 import java.util.UUID;
 
-@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "tb_vacancy")
 @Builder
@@ -26,4 +25,7 @@ public class VacancyEntity extends Audit {
 
     @Column(name = "str_vacancy_description", length = 1000)
     private String description;
+
+    @Column(name = "sm_status_id")
+    private Short status;
 }

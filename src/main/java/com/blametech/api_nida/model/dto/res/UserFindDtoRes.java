@@ -7,7 +7,7 @@ public record UserFindDtoRes(
         String username,
         String password,
         String email,
-        UUID stage,
-        UUID status
+                Short stage,
+                Short status
 ) {
 }

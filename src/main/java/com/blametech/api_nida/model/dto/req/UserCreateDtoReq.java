@@ -18,10 +18,10 @@ public record UserCreateDtoReq(
         String email,
 
         @NotNull(message = "O stage é obrigatório")
-        UUID stage,
+        Short stage,
 
         @NotNull(message = "O status é obrigatório")
-        UUID status
+        Short status
 ) {
 
 }
